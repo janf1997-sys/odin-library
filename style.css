@@ -1,3 +1,21 @@
+:root {
+  --main-bg: #f4efea;
+  --card-bg: #fdfbf7;
+  --header-bg: #ece5dd;
+  --text-main: #2b2523;
+  --text-muted: #70655e;
+  --border: #ddd4c8;
+  --primary-accent: #a65b32;
+  --accent-hover: #8c4924;
+  --text-accent: #fff;
+  --status-read: #3b6e52;
+  --status-read-text: #27523b;
+  --status-unread: #8c6d3b;
+  --status-unread-text: #6e5223;
+  --status-error: #b23b3b;
+  --status-error-text: #8f2a2a;
+}
+
 @font-face {
   font-family: 'Roboto';
   src: url('fonts/Roboto-VariableFont_wdth\,wght.woff2');
@@ -5,17 +23,15 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: 'Roboto';
-  src: url('fonts/RobotoMono-VariableFont_wght.woff2');
-  font-weight: 100 700;
-  font-style: normal;
-  font-display: swap;
-}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+body {
+  font-family: 'Roboto', sans-serif;
+  color: var(--text-main);
 }
 
 main {
@@ -23,5 +39,44 @@ main {
   flex-wrap: wrap;
   padding: 32px;
   margin: 32px;
-  background-color: antiquewhite;
+  background-color: var(--main-bg);
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  background-color: var(--header-bg);
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 2rem;
+  font-weight: 600;
+}
+.logo {
+  height: 3.5rem;
+  width: auto;
+}
+
+.new-book {
+  background-color: var(--primary-accent);
+  color: var(--text-accent);
+  border-radius: 24px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+.new-book:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.1);
+}
+.new-book:active {
+  transform: scale(0.9);
 }

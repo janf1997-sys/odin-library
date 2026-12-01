@@ -1,6 +1,9 @@
 const myLibrary = [];
 const bookDisplay = document.querySelector('main');
 const template = document.querySelector('#book');
+const newBookButton = document.querySelector('.new-book');
+const dialog = document.querySelector('#new-book-dia');
+const form = document.querySelector('.book-form');
 
 function Book(title, author, pages, status) {
   this.title = title;
@@ -28,3 +31,29 @@ function addBookToLibrary(title, author, pages, status) {
   myLibrary.push(book);
   updatePage(book);
 }
+
+newBookButton.addEventListener('click', () => {
+  dialog.showModal();
+});
+
+form.addEventListener('submit', e => {
+  const formData = new FormData(form);
+  const title = formData.get('title');
+  const author = formData.get('author');
+  const pages = formData.get('pages');
+  const status = formData.has('status');
+  addBookToLibrary(title, author, pages, status);
+  form.reset();
+});
+
+bookDisplay.addEventListener('click', e => {
+  if (e.target.classList.contains('remove-book')) {
+    const card = e.target.closest('.book-card');
+    const bookId = card.dataset.id;
+    const bookIndex = myLibrary.findIndex(book => book.id === bookId);
+    if (bookIndex !== -1) {
+      myLibrary.splice(bookIndex, 1);
+    }
+    card.remove();
+  }
+});
