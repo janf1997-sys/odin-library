@@ -44,7 +44,7 @@ function addBookToLibrary(title, author, pages, status) {
 }
 
 function toggleClass(button) {
-  if (button.classList.contains(false)) {
+  if (button.classList.contains('false')) {
     button.classList.replace('false', 'true');
     button.textContent = 'Read';
   } else {
@@ -77,12 +77,14 @@ bookDisplay.addEventListener('click', e => {
     }
     card.remove();
   }
-});
-
-bookDisplay.addEventListener('click', e => {
   if (e.target.classList.contains('status-btn')) {
     const button = e.target.closest('.status-btn');
 
     toggleClass(button);
+  }
+  const card = e.target.closest('.book-card');
+  const book = myLibrary.find(b => b.id === card.dataset.id);
+  if (book) {
+    book.status = !book.status;
   }
 });
