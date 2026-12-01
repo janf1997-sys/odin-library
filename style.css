@@ -39,6 +39,7 @@ main {
   flex-wrap: wrap;
   padding: 32px;
   margin: 32px;
+  gap: 16px;
   background-color: var(--main-bg);
 }
 
@@ -79,4 +80,22 @@ header {
 }
 .new-book:active {
   transform: scale(0.9);
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 2rem 1.2rem;
+  align-items: center;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 1.4rem;
+}
+
+.book-status button,
+.remove-book {
+  padding: 6px 12px;
+  flex-grow: 1;
 }

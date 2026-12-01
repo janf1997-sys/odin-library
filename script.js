@@ -21,7 +21,7 @@ function updatePage(book) {
   let content = clone.querySelectorAll('p');
   content[0].textContent = book.title;
   content[1].textContent = book.author;
-  content[2].textContent = book.pages;
+  content[2].textContent = `${book.pages} pages`;
   const statusBtn = document.createElement('button');
   statusBtn.classList.add('status-btn');
 
@@ -43,14 +43,13 @@ function addBookToLibrary(title, author, pages, status) {
   updatePage(book);
 }
 
-function toggleClass() {
-  const statusBtn = document.querySelector('.status-btn');
-  if (statusBtn.classList.contains(false)) {
-    statusBtn.classList.replace('false', 'true');
-    statusBtn.textContent = 'Read';
+function toggleClass(button) {
+  if (button.classList.contains(false)) {
+    button.classList.replace('false', 'true');
+    button.textContent = 'Read';
   } else {
-    statusBtn.classList.replace('true', 'false');
-    statusBtn.textContent = 'Not read';
+    button.classList.replace('true', 'false');
+    button.textContent = 'Not read';
   }
 }
 
@@ -82,6 +81,8 @@ bookDisplay.addEventListener('click', e => {
 
 bookDisplay.addEventListener('click', e => {
   if (e.target.classList.contains('status-btn')) {
-    toggleClass();
+    const button = e.target.closest('.status-btn');
+
+    toggleClass(button);
   }
 });
