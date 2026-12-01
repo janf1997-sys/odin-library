@@ -22,7 +22,18 @@ function updatePage(book) {
   content[0].textContent = book.title;
   content[1].textContent = book.author;
   content[2].textContent = book.pages;
-  content[3].textContent = book.status;
+  const statusBtn = document.createElement('button');
+  statusBtn.classList.add('status-btn');
+
+  if (book.status === false) {
+    statusBtn.classList.add('false');
+    statusBtn.textContent = 'Not read';
+    content[3].appendChild(statusBtn);
+  } else {
+    statusBtn.classList.add('true');
+    statusBtn.textContent = 'Read';
+    content[3].appendChild(statusBtn);
+  }
   bookDisplay.appendChild(clone);
 }
 
@@ -30,6 +41,17 @@ function addBookToLibrary(title, author, pages, status) {
   const book = new Book(title, author, pages, status);
   myLibrary.push(book);
   updatePage(book);
+}
+
+function toggleClass() {
+  const statusBtn = document.querySelector('.status-btn');
+  if (statusBtn.classList.contains(false)) {
+    statusBtn.classList.replace('false', 'true');
+    statusBtn.textContent = 'Read';
+  } else {
+    statusBtn.classList.replace('true', 'false');
+    statusBtn.textContent = 'Not read';
+  }
 }
 
 newBookButton.addEventListener('click', () => {
@@ -55,5 +77,11 @@ bookDisplay.addEventListener('click', e => {
       myLibrary.splice(bookIndex, 1);
     }
     card.remove();
+  }
+});
+
+bookDisplay.addEventListener('click', e => {
+  if (e.target.classList.contains('status-btn')) {
+    toggleClass();
   }
 });
