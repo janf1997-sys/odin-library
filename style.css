@@ -1,26 +1,50 @@
 :root {
+  /* Surfaces & Text */
   --main-bg: #f4efea;
-  --card-bg: #fdfbf7;
   --header-bg: #ece5dd;
+  --paper-light: #fdfbf7;
+  --paper-dark: #ede6db;
   --text-main: #2b2523;
-  --text-muted: #70655e;
-  --border: #ddd4c8;
-  --primary-accent: #a65b32;
-  --accent-hover: #8c4924;
-  --text-accent: #fff;
-  --status-read: #3b6e52;
-  --status-read-text: #27523b;
-  --status-unread: #8c6d3b;
-  --status-unread-text: #6e5223;
-  --status-error: #b23b3b;
-  --status-error-text: #8f2a2a;
+  --focus-color: #8c6738;
+
+  /* Leather & Book Card */
   --leather-dark: #3a1e13;
   --leather-light: #512e1e;
   --leather-border: #241109;
-  --gold-primary: #f2ce72;
+  --book-shadow-depth: #1c0c05;
+  --book-shadow-ambient: #180c06;
   --gold-muted: #d5b05c;
   --book-text-light: #fdf6e2;
-  --stitch-color: rgba(213, 176, 92, 0.25);
+  --stitch-color: color-mix(in srgb, var(--gold-muted) 25%, transparent);
+
+  /* Highlights & Dark Borders / Backdrop */
+  --highlight-warm: #ffebbe;
+  --dark-espresso: #140a05;
+
+  /* Buttons */
+  --btn-primary-top: #6b3e26;
+  --btn-primary-bottom: #4f2c1a;
+  --btn-primary-hover-top: #7c482d;
+  --btn-primary-hover-bottom: #5d3420;
+  --btn-primary-text: #f7e2be;
+
+  --btn-danger-top: #6e2421;
+  --btn-danger-bottom: #521917;
+  --btn-danger-hover-top: #7d2a26;
+  --btn-danger-hover-bottom: #5e1d1b;
+  --btn-danger-text: #f3c2c0;
+
+  --btn-unread-top: #5c4120;
+  --btn-unread-bottom: #463116;
+  --btn-unread-hover-top: #694b26;
+  --btn-unread-hover-bottom: #51391b;
+  --btn-unread-text: #eed6aa;
+
+  --btn-read-top: #1f3d28;
+  --btn-read-bottom: #172e1e;
+  --btn-read-hover-top: #274c32;
+  --btn-read-hover-bottom: #1c3825;
+  --btn-read-text: #cae6cf;
 }
 
 @font-face {
@@ -58,8 +82,8 @@ header {
   position: relative;
   z-index: 10;
   box-shadow:
-    0 4px 6px -1px rgba(43, 37, 35, 0.08),
-    0 2px 4px -2px rgba(43, 37, 35, 0.06);
+    0 4px 6px -1px color-mix(in srgb, var(--text-main) 8%, transparent),
+    0 2px 4px -2px color-mix(in srgb, var(--text-main) 6%, transparent);
 }
 
 .logo-container {
@@ -73,10 +97,10 @@ header {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: 0.04em;
-  color: #381f14;
+  color: var(--leather-dark);
   text-shadow:
     0 1px 0 rgba(255, 255, 255, 0.85),
-    0 -1px 1px rgba(36, 17, 9, 0.45);
+    0 -1px 1px color-mix(in srgb, var(--leather-border) 45%, transparent);
 }
 
 .logo {
@@ -104,15 +128,19 @@ header {
   cursor: pointer;
   outline: none;
 
-  background: linear-gradient(180deg, #6b3e26 0%, #4f2c1a 100%);
-  color: #f7e2be;
+  background: linear-gradient(
+    180deg,
+    var(--btn-primary-top) 0%,
+    var(--btn-primary-bottom) 100%
+  );
+  color: var(--btn-primary-text);
 
   border: 1px solid #331a0e;
 
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.4),
     inset 0 3px 5px rgba(0, 0, 0, 0.65),
-    inset 0 -1px 2px rgba(255, 235, 190, 0.15);
+    inset 0 -1px 2px color-mix(in srgb, var(--highlight-warm) 15%, transparent);
 
   text-shadow:
     0 -1px 0 rgba(0, 0, 0, 0.9),
@@ -124,11 +152,15 @@ header {
     transform 0.1s ease;
 }
 .new-book:hover {
-  background: linear-gradient(180deg, #7c482d 0%, #5d3420 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-primary-hover-top) 0%,
+    var(--btn-primary-hover-bottom) 100%
+  );
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 2px 4px rgba(0, 0, 0, 0.55),
-    inset 0 -1px 2px rgba(255, 235, 190, 0.25);
+    inset 0 -1px 2px color-mix(in srgb, var(--highlight-warm) 25%, transparent);
 }
 .new-book:active {
   transform: translateY(1px);
@@ -160,8 +192,8 @@ header {
     inset -1px 2px 2px rgba(255, 255, 255, 0.08),
     inset -4px -4px 12px rgba(0, 0, 0, 0.6),
     3px 2px 0px var(--leather-border),
-    5px 4px 0px #1c0c05,
-    8px 8px 18px rgba(24, 12, 6, 0.45);
+    5px 4px 0px var(--book-shadow-depth),
+    8px 8px 18px color-mix(in srgb, var(--book-shadow-ambient) 45%, transparent);
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
@@ -171,9 +203,10 @@ header {
   box-shadow:
     inset -1px 2px 2px rgba(255, 255, 255, 0.1),
     inset -4px -4px 12px rgba(0, 0, 0, 0.5),
-    4px 3px 0px #241109,
-    7px 6px 0px #1c0c05,
-    12px 12px 22px rgba(24, 12, 6, 0.55);
+    4px 3px 0px var(--leather-border),
+    7px 6px 0px var(--book-shadow-depth),
+    12px 12px 22px
+      color-mix(in srgb, var(--book-shadow-ambient) 55%, transparent);
 }
 .book-card::after {
   content: '';
@@ -217,9 +250,9 @@ header {
   border-radius: 20px;
   cursor: pointer;
   outline: none;
-  border: 1px solid rgba(20, 10, 5, 0.85);
+  border: 1px solid color-mix(in srgb, var(--dark-espresso) 85%, transparent);
   box-shadow:
-    0 1px 1px rgba(255, 235, 190, 0.25),
+    0 1px 1px color-mix(in srgb, var(--highlight-warm) 25%, transparent),
     inset 0 3px 5px rgba(0, 0, 0, 0.75),
     inset 0 -1px 2px rgba(255, 255, 255, 0.1);
   text-shadow:
@@ -239,29 +272,53 @@ header {
 }
 
 .status-btn.false {
-  background: linear-gradient(180deg, #5c4120 0%, #463116 100%);
-  color: #eed6aa;
+  background: linear-gradient(
+    180deg,
+    var(--btn-unread-top) 0%,
+    var(--btn-unread-bottom) 100%
+  );
+  color: var(--btn-unread-text);
 }
 .status-btn.false:hover {
-  background: linear-gradient(180deg, #694b26 0%, #51391b 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-unread-hover-top) 0%,
+    var(--btn-unread-hover-bottom) 100%
+  );
 }
 
 .status-btn.true {
-  background: linear-gradient(180deg, #1f3d28 0%, #172e1e 100%);
-  color: #cae6cf;
+  background: linear-gradient(
+    180deg,
+    var(--btn-read-top) 0%,
+    var(--btn-read-bottom) 100%
+  );
+  color: var(--btn-read-text);
 }
 
 .status-btn.true:hover {
-  background: linear-gradient(180deg, #274c32 0%, #1c3825 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-read-hover-top) 0%,
+    var(--btn-read-hover-bottom) 100%
+  );
 }
 
 .remove-book {
-  background: linear-gradient(180deg, #6e2421 0%, #521917 100%);
-  color: #f3c2c0;
+  background: linear-gradient(
+    180deg,
+    var(--btn-danger-top) 0%,
+    var(--btn-danger-bottom) 100%
+  );
+  color: var(--btn-danger-text);
 }
 
 .remove-book:hover {
-  background: linear-gradient(180deg, #7d2a26 0%, #5e1d1b 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-danger-hover-top) 0%,
+    var(--btn-danger-hover-bottom) 100%
+  );
 }
 
 .book-title {
@@ -306,7 +363,11 @@ header {
 }
 
 #new-book-dia::backdrop {
-  background-color: rgba(20, 10, 5, 0.65);
+  background-color: color-mix(
+    in srgb,
+    var(--dark-espresso, #140a05) 65%,
+    transparent
+  );
   backdrop-filter: blur(4px);
 }
 
@@ -318,14 +379,18 @@ header {
   background: var(--leather-dark);
   box-shadow:
     0 16px 32px rgba(0, 0, 0, 0.6),
-    0 0 0 1px rgba(255, 235, 190, 0.15);
+    0 0 0 1px color-mix(in srgb, var(--highlight-warm) 15%, transparent);
 }
 
 .book-form {
-  background: radial-gradient(circle at 50% 30%, #fdfbf7 0%, #ede6db 100%);
+  background: radial-gradient(
+    circle at 50% 30%,
+    var(--paper-light) 0%,
+    var(--paper-dark) 100%
+  );
   padding: 2rem 2.25rem;
   border-radius: 10px;
-  border: 2px solid #241109;
+  border: 2px solid var(--leather-border);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
@@ -344,19 +409,19 @@ header {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #381f14;
+  color: var(--leather-dark);
 }
 
 .form-item input[type='text'] {
   padding: 0.6rem 0.8rem;
   font-size: 0.95rem;
-  color: #2b2523;
+  color: var(--text-main);
   background-color: #f7f3eb;
   border: 1px solid #c8baa8;
   border-radius: 6px;
   outline: none;
   box-shadow:
-    0 2px 4px rgba(43, 37, 35, 0.15),
+    0 2px 4px color-mix(in srgb, var(--text-main) 15%, transparent),
     0 1px 0 rgba(255, 255, 255, 0.9);
   transition:
     border-color 0.2s ease,
@@ -364,10 +429,10 @@ header {
 }
 
 .form-item input[type='text']:focus {
-  border-color: #8c6738;
+  border-color: var(--focus-color);
   box-shadow:
-    inset 0 2px 4px rgba(43, 37, 35, 0.2),
-    0 0 0 2px rgba(140, 103, 56, 0.25);
+    inset 0 2px 4px color-mix(in srgb, var(--text-main) 20%, transparent),
+    0 0 0 2px color-mix(in srgb, var(--focus-color) 25%, transparent);
 }
 
 .form-item:has(input[type='checkbox']) {
@@ -400,7 +465,7 @@ header {
   border-radius: 20px;
   cursor: pointer;
   outline: none;
-  border: 1px solid rgba(20, 10, 5, 0.75);
+  border: 1px solid color-mix(in srgb, var(--dark-espresso) 75%, transparent);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 3px 5px rgba(0, 0, 0, 0.5);
@@ -414,19 +479,35 @@ header {
 }
 
 #cancel-btn {
-  background: linear-gradient(180deg, #6e2421 0%, #521917 100%);
-  color: #f3c2c0;
+  background: linear-gradient(
+    180deg,
+    var(--btn-danger-top) 0%,
+    var(--btn-danger-bottom) 100%
+  );
+  color: var(--btn-danger-text);
 }
 
 #cancel-btn:hover {
-  background: linear-gradient(180deg, #7d2a26 0%, #5e1d1b 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-danger-hover-top) 0%,
+    var(--btn-danger-hover-bottom) 100%
+  );
 }
 
 #save-btn {
-  background: linear-gradient(180deg, #6b3e26 0%, #4f2c1a 100%);
-  color: #f7e2be;
+  background: linear-gradient(
+    180deg,
+    var(--btn-primary-top) 0%,
+    var(--btn-primary-bottom) 100%
+  );
+  color: var(--btn-primary-text);
 }
 
 #save-btn:hover {
-  background: linear-gradient(180deg, #7c482d 0%, #5d3420 100%);
+  background: linear-gradient(
+    180deg,
+    var(--btn-primary-hover-top) 0%,
+    var(--btn-primary-hover-bottom) 100%
+  );
 }
