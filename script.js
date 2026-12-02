@@ -4,6 +4,7 @@ const template = document.querySelector('#book');
 const newBookButton = document.querySelector('.new-book');
 const dialog = document.querySelector('#new-book-dia');
 const form = document.querySelector('.book-form');
+const cancel = document.querySelector('#cancel-btn');
 
 function Book(title, author, pages, status) {
   this.title = title;
@@ -55,6 +56,10 @@ function toggleClass(button) {
 
 newBookButton.addEventListener('click', () => {
   dialog.showModal();
+});
+
+cancel.addEventListener('click', () => {
+  dialog.close();
 });
 
 form.addEventListener('submit', e => {
