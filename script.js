@@ -14,44 +14,39 @@ function Book(title, author, pages, status) {
   this.id = crypto.randomUUID();
 }
 
-function updatePage(book) {
-  const clone = document.importNode(template.content, true);
-  const card = clone.firstElementChild;
-  card.dataset.id = book.id;
+Book.prototype.toggleRead = function () {
+  this.status = !this.status;
+};
 
-  let content = clone.querySelectorAll('p');
-  content[0].textContent = book.title;
-  content[1].textContent = book.author;
-  content[2].textContent = `${book.pages} pages`;
-  const statusBtn = document.createElement('button');
-  statusBtn.classList.add('status-btn');
+function displayBooks() {
+  bookDisplay.replaceChildren();
+  for (const book of myLibrary) {
+    const clone = document.importNode(template.content, true);
+    const card = clone.firstElementChild;
+    card.dataset.id = book.id;
 
-  if (book.status === false) {
-    statusBtn.classList.add('false');
-    statusBtn.textContent = 'Not read';
+    let content = clone.querySelectorAll('p');
+    content[0].textContent = book.title;
+    content[1].textContent = book.author;
+    content[2].textContent = `${book.pages} pages`;
+    const statusBtn = document.createElement('button');
+    statusBtn.classList.add('status-btn');
+
+    if (book.status === false) {
+      statusBtn.classList.add('false');
+      statusBtn.textContent = 'Not read';
+    } else {
+      statusBtn.classList.add('true');
+      statusBtn.textContent = 'Read';
+    }
     content[3].appendChild(statusBtn);
-  } else {
-    statusBtn.classList.add('true');
-    statusBtn.textContent = 'Read';
-    content[3].appendChild(statusBtn);
+    bookDisplay.appendChild(clone);
   }
-  bookDisplay.appendChild(clone);
 }
-
 function addBookToLibrary(title, author, pages, status) {
   const book = new Book(title, author, pages, status);
   myLibrary.push(book);
-  updatePage(book);
-}
-
-function toggleClass(button) {
-  if (button.classList.contains('false')) {
-    button.classList.replace('false', 'true');
-    button.textContent = 'Read';
-  } else {
-    button.classList.replace('true', 'false');
-    button.textContent = 'Not read';
-  }
+  displayBooks();
 }
 
 newBookButton.addEventListener('click', () => {
@@ -73,23 +68,28 @@ form.addEventListener('submit', e => {
 });
 
 bookDisplay.addEventListener('click', e => {
-  if (e.target.classList.contains('remove-book')) {
-    const card = e.target.closest('.book-card');
+  const removeBtn = e.target.closest('.remove-book');
+  if (removeBtn) {
+    const card = removeBtn.closest('.book-card');
+    if (!card) return;
     const bookId = card.dataset.id;
     const bookIndex = myLibrary.findIndex(book => book.id === bookId);
     if (bookIndex !== -1) {
       myLibrary.splice(bookIndex, 1);
+      displayBooks();
     }
-    card.remove();
-  }
-  if (e.target.classList.contains('status-btn')) {
-    const button = e.target.closest('.status-btn');
 
-    toggleClass(button);
+    return;
   }
-  const card = e.target.closest('.book-card');
-  const book = myLibrary.find(b => b.id === card.dataset.id);
-  if (book) {
-    book.status = !book.status;
+
+  const statusBtn = e.target.closest('.status-btn');
+  if (statusBtn) {
+    const card = statusBtn.closest('.book-card');
+    if (!card) return;
+    const book = myLibrary.find(b => b.id === card.dataset.id);
+    if (book) {
+      book.toggleRead();
+      displayBooks();
+    }
   }
 });
