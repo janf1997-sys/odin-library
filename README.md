@@ -6,24 +6,9 @@ Part of [The Odin Project](https://www.theodinproject.com/) (JavaScript Course).
 
 ## 📷 Preview
 
-> _(Include a screenshot or preview GIF of your application here)_
+![Project Preview](img/template.png)
 
-```
-+-------------------------------------------------------------+
-|  [+] Add New Book                                           |
-|                                                             |
-|  +--------------------+  +--------------------+             |
-|  | The Hobbit         |  | Clean Code         |             |
-|  | J.R.R. Tolkien     |  | Robert C. Martin   |             |
-|  | 310 pages          |  | 464 pages          |             |
-|  | [ Read ]           |  | [ Not Read Yet ]   |             |
-|  | [ Remove ]         |  | [ Remove ]         |             |
-|  +--------------------+  +--------------------+             |
-+-------------------------------------------------------------+
-
-```
-
-| **Live Demo:** [View Live Site](https://yourusername.github.io/odin-library/) |
+| **Live Demo:** [View Live Site](https://janf1997-sys.github.io/odin-library/) |
 
 ## 🛠️ Features & Learning Goals
 
@@ -76,7 +61,7 @@ odin-library/
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com/yourusername/odin-library.git
+   git clone https://github.com/janf1997-sys/odin-library.git
    cd odin-library
 
    ```

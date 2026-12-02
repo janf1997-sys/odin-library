@@ -63,6 +63,7 @@
 body {
   font-family: 'Roboto', sans-serif;
   color: var(--text-main);
+  background-color: var(--main-bg);
 }
 
 main {
@@ -70,7 +71,6 @@ main {
   flex-wrap: wrap;
   padding: 32px;
   gap: 16px;
-  background-color: var(--main-bg);
 }
 
 header {
