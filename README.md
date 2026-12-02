@@ -30,7 +30,7 @@ Part of [The Odin Project](https://www.theodinproject.com/) (JavaScript Course).
   - Form data extraction and validation preventing empty or invalid submissions.
 
 - **Responsive Layout & Typography:**
-  - Fluid CSS Grid card arrangement auto-fitting viewport dimensions.
+  - Responsive Flexbox card layout with auto-wrapping across various viewports.
 
   - Self-hosted custom web fonts (`fonts/`) for performant rendering with zero third-party tracking.
 
