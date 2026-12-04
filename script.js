@@ -6,17 +6,18 @@ const dialog = document.querySelector('#new-book-dia');
 const form = document.querySelector('.book-form');
 const cancel = document.querySelector('#cancel-btn');
 
-function Book(title, author, pages, status) {
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.status = status;
-  this.id = crypto.randomUUID();
+class Book {
+  constructor(title, author, pages, status) {
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.status = status;
+    this.id = crypto.randomUUID();
+  }
+  toggleRead() {
+    this.status = !this.status;
+  }
 }
-
-Book.prototype.toggleRead = function () {
-  this.status = !this.status;
-};
 
 function displayBooks() {
   bookDisplay.replaceChildren();
