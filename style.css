@@ -1,5 +1,4 @@
 :root {
-  /* Surfaces & Text */
   --main-bg: #f4efea;
   --header-bg: #ece5dd;
   --paper-light: #fdfbf7;
@@ -7,7 +6,6 @@
   --text-main: #2b2523;
   --focus-color: #8c6738;
 
-  /* Leather & Book Card */
   --leather-dark: #3a1e13;
   --leather-light: #512e1e;
   --leather-border: #241109;
@@ -17,11 +15,9 @@
   --book-text-light: #fdf6e2;
   --stitch-color: color-mix(in srgb, var(--gold-muted) 25%, transparent);
 
-  /* Highlights & Dark Borders / Backdrop */
   --highlight-warm: #ffebbe;
   --dark-espresso: #140a05;
 
-  /* Buttons */
   --btn-primary-top: #6b3e26;
   --btn-primary-bottom: #4f2c1a;
   --btn-primary-hover-top: #7c482d;
@@ -398,6 +394,15 @@ header {
   box-sizing: border-box;
 }
 
+.book-form .error {
+  display: block;
+  min-height: 1.1rem;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #8c2323;
+}
+
 .form-item {
   display: flex;
   flex-direction: column;
@@ -426,7 +431,8 @@ header {
     0 1px 0 rgba(255, 255, 255, 0.9);
   transition:
     border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
 }
 
 .form-item input[type='text']:focus {
@@ -511,4 +517,24 @@ header {
     var(--btn-primary-hover-top) 0%,
     var(--btn-primary-hover-bottom) 100%
   );
+}
+
+.book-form input.invalid {
+  border-color: #9e2a2b;
+  background-color: #fdf3f2;
+}
+
+.book-form input.invalid:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(158, 42, 43, 0.2);
+}
+
+.book-form input.valid {
+  border-color: #386641;
+  background-color: #f3f8f4;
+}
+
+.book-form input.valid:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 102, 65, 0.2);
 }
