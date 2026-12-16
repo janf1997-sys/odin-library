@@ -50,31 +50,85 @@ function addBookToLibrary(title, author, pages, status) {
   displayBooks();
 }
 
-newBookButton.addEventListener('click', () => {
-  dialog.showModal();
-});
+function validateRequired(input) {
+  if (input.validity.valueMissing) {
+    return 'Can not be empty';
+  }
+  return '';
+}
 
-cancel.addEventListener('click', () => {
-  dialog.close();
-});
+const validators = {
+  title: validateRequired,
+  author: validateRequired,
+  pages: validateRequired,
+};
 
-form.addEventListener('submit', e => {
+function renderError(field, errorMessage) {
+  const errorSpan = field.nextElementSibling;
+  errorSpan.textContent = errorMessage;
+
+  if (errorMessage) {
+    field.classList.add('invalid');
+    field.classList.remove('valid');
+  } else {
+    field.classList.add('valid');
+    field.classList.remove('invalid');
+  }
+}
+
+function validateField(field) {
+  const validatorFn = validators[field.name];
+  if (!validatorFn) {
+    return true;
+  }
+
+  const errorMessage = validatorFn(field);
+  renderError(field, errorMessage);
+
+  return errorMessage === '';
+}
+
+function resetFormState() {
+  form.reset();
+
+  Object.keys(validators).forEach((name) => {
+    const field = form.elements[name];
+    field.classList.remove('valid', 'invalid');
+    delete field.dataset.touched;
+
+    const errorSpan = field.nextElementSibling;
+    if (errorSpan) {
+      errorSpan.textContent = '';
+    }
+  });
+}
+
+function handleValidSubmit() {
   const formData = new FormData(form);
   const title = formData.get('title');
   const author = formData.get('author');
   const pages = formData.get('pages');
   const status = formData.has('status');
   addBookToLibrary(title, author, pages, status);
-  form.reset();
+  resetFormState();
+}
+
+newBookButton.addEventListener('click', () => {
+  dialog.showModal();
 });
 
-bookDisplay.addEventListener('click', e => {
+cancel.addEventListener('click', () => {
+  resetFormState();
+  dialog.close();
+});
+
+bookDisplay.addEventListener('click', (e) => {
   const removeBtn = e.target.closest('.remove-book');
   if (removeBtn) {
     const card = removeBtn.closest('.book-card');
     if (!card) return;
     const bookId = card.dataset.id;
-    const bookIndex = myLibrary.findIndex(book => book.id === bookId);
+    const bookIndex = myLibrary.findIndex((book) => book.id === bookId);
     if (bookIndex !== -1) {
       myLibrary.splice(bookIndex, 1);
       displayBooks();
@@ -87,10 +141,42 @@ bookDisplay.addEventListener('click', e => {
   if (statusBtn) {
     const card = statusBtn.closest('.book-card');
     if (!card) return;
-    const book = myLibrary.find(b => b.id === card.dataset.id);
+    const book = myLibrary.find((b) => b.id === card.dataset.id);
     if (book) {
       book.toggleRead();
       displayBooks();
     }
   }
+});
+
+dialog.addEventListener('close', () => {
+  resetFormState();
+  dialog.close();
+});
+
+form.addEventListener('focusout', (e) => {
+  validateField(e.target);
+});
+
+form.addEventListener('submit', (e) => {
+  const fields = Object.keys(validators).map((name) => form.elements[name]);
+  fields.forEach((field) => {
+    field.dataset.touched = 'true';
+  });
+
+  const isFormValid = fields
+    .map((field) => validateField(field))
+    .every((isValid) => isValid === true);
+
+  if (!isFormValid) {
+    e.preventDefault();
+
+    const firstInvalidField = fields.find((field) =>
+      field.classList.contains('invalid')
+    );
+    firstInvalidField?.focus();
+    return;
+  }
+
+  handleValidSubmit();
 });

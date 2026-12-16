@@ -412,7 +412,8 @@ header {
   color: var(--leather-dark);
 }
 
-.form-item input[type='text'] {
+.form-item input[type='text'],
+.form-item input[type='number'] {
   padding: 0.6rem 0.8rem;
   font-size: 0.95rem;
   color: var(--text-main);
